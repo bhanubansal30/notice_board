@@ -1,40 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Institutional Notice Board
 
-## Getting Started
+A responsive, feature-rich web application built with **Next.js (Pages Router)**, **Prisma ORM**, **Neon PostgreSQL**, and **Tailwind CSS v4** to manage institutional notice boards.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Full CRUD Support**: Create, read, update, and delete notices seamlessly.
+- **Urgent-first Database-level Ordering**: Notice list query automatically orders "Urgent" notices to the top using Prisma's `orderBy` capability, with secondary sorting by most recent publish date.
+- **Server-side Validation**: All forms are validated server-side using **Zod** schema parser inside the API route handlers.
+- **Responsive Dashboard UI**: Fully optimized layout featuring statistic widgets (Total notices, Urgent notices, Exams, Events, General notice counts), category filters, and live fuzzy search.
+- **Delete Confirmation Modal**: Fully responsive confirm dialog preventing accidental deletion.
+- **Notice Detail View**: Interactive popup dialog displaying the full description and image of any selected notice card.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack Used
+- **Frontend/Backend**: Next.js 16 (Pages Router)
+- **Styling**: Tailwind CSS v4 & Base UI React Primitives
+- **Database**: PostgreSQL (Neon)
+- **Database client**: Prisma ORM
+- **Validation**: Zod
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+---
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## How to Run the Project Locally
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+### Prerequisites
+- Node.js (v18 or higher recommended)
+- A hosted PostgreSQL database URL (a Neon connection URL is pre-configured in `.env`)
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Installation & Setup
 
-## Learn More
+1. **Clone the repository and install dependencies:**
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Set up Environment Variables:**
+   Create a `.env` file at the root of the project and add the database connection string:
+   ```env
+   DATABASE_URL="your-postgresql-connection-string"
+   ```
+   *(Note: The sandbox comes preloaded with a configured database URL in `.env`)*.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+3. **Synchronize database schema and generate Prisma Client:**
+   ```bash
+   npx prisma db push
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+5. Open your browser and navigate to `http://localhost:3000`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+## One Thing to Improve (With More Time)
+
+If given more time, I would implement **Real-time Updates using WebSockets or Server-Sent Events (SSE)**. In an institutional setting, notices are posted by administrators and must immediately reach all active clients (students/staff viewing dashboards in lobbies or classes) without page refreshes. Real-time synchronisation would guarantee that "Urgent" alerts flash on screens instantly.
+
+---
+
+## Where and How AI was Used
+
+Google Gemini (via Antigravity AI Coding Assistant) was used throughout the development cycle to speed up design and code authoring:
+1. **Database Schema Design**: Assisting in modeling the Prisma `Notice` table.
+2. **API Route Formulation**: Developing typed GET/POST/PUT/DELETE handlers in Pages Router `/api/notices` alongside clean Zod error parsing.
+3. **UI Styling**: Generating the layout grid, priority badges, stats computation logic, and integration of `@base-ui` Dialog primitives.
+4. **Validation Logic**: Standardizing error feedback structure so both frontend forms and backend endpoints remain strictly validated.
+
